@@ -18,7 +18,8 @@ public:
     {
         START = NULL;
     }
-       void addNode()
+
+    void addNode()
     {
         int nim;
         cout << "\nMasukkan NIM Mahasiswa: ";
@@ -40,21 +41,7 @@ public:
             return;
         }
 
-               Node *previous = START;
-        Node *current = START;
-
-        while (current != NULL && nim > current->noMhs)
-        {
-            if (nim == current->noMhs)
-            {
-                cout << "\nDuplikasi noMhs tidak di ijinkan\n";
-                return;
-            }
-            previous = current;
-            current = current->next;
-        }
-
-               Node *previous = START;
+        Node *previous = START;
         Node *current = START;
 
         while (current != NULL && nim > current->noMhs)
@@ -72,7 +59,7 @@ public:
         previous->next = Nodebaru;
     }
 
-       bool listEmpty()
+    bool listEmpty()
     {
         return START == NULL;
     }
@@ -90,7 +77,7 @@ public:
         return (*current != NULL);
     }
 
-     bool delNode(int nim)
+    bool delNode(int nim)
     {
         Node *previous, *current;
         if (!search(nim, &previous, &current))
@@ -108,7 +95,7 @@ public:
         return true;
     }
 
-     void traverse()
+    void traverse()
     {
         if (listEmpty())
         {
@@ -125,6 +112,7 @@ public:
         }
         cout << endl;
     }
+};
 
 int main()
 {
@@ -143,9 +131,8 @@ int main()
 
         cout << "Masukkan pilihan (1-5): ";
         cin >> ch;
-    }
 
-            switch (ch)
+        switch (ch)
         {
         case '1':
             mhs.addNode();
@@ -170,8 +157,9 @@ int main()
                 cout << "\ndata dengan Nomor mahasiswa " << nim << " berhasil dihapus\n";
             }
             break;
-                    case '3': //
-            mhs.traverse(); 
+
+        case '3':
+            mhs.traverse();
             break;
 
         case '4':
@@ -181,7 +169,8 @@ int main()
                 cout << "\nList Kosong\n";
                 break;
             }
-                        Node *previous, *current;
+
+            Node *previous, *current;
             cout << "\nMasukkan No mahasiswa yang akan dicari: ";
             cin >> nim;
 
@@ -207,4 +196,3 @@ int main()
 
     return 0;
 }
-
