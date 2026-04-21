@@ -171,7 +171,7 @@ int main()
             }
             break;
                     case '3':
-            mhs.traverse();
+            mhs.traverse(); //
             break;
 
         case '4':
